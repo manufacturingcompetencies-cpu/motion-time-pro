@@ -304,9 +304,41 @@
             <input id="sessionTitle" type="text" placeholder="Mis. LPP02 - Operator 1" class="w-full min-h-[40px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-emerald-500" />
           </div>
 
-          <div>
-            <label for="activeElementSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Elemen Proses Aktif</label>
-            <select id="activeElementSelect" class="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-emerald-500"></select>
+          <!-- Combo Box Nama Proses + Kategori + Auto-Lanjut -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="activeElementInput" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nama Proses (Ketik / Pilih)</label>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+                <input id="autoNextToggle" type="checkbox" class="accent-emerald-600 w-3.5 h-3.5 rounded" />
+                <span>Auto-Lanjut</span>
+              </label>
+            </div>
+
+            <div class="flex gap-2">
+              <input
+                id="activeElementInput"
+                type="text"
+                list="processElementList"
+                autocomplete="off"
+                placeholder="Ketik nama proses atau pilih..."
+                class="flex-1 min-h-[44px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+              />
+              <datalist id="processElementList"></datalist>
+
+              <select id="activeElementCat" class="min-h-[44px] px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="VA">VA</option>
+                <option value="NVA">NVA</option>
+                <option value="Delay">Delay</option>
+              </select>
+            </div>
+
+            <!-- Visual Flow Strip -->
+            <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Flow Proses Tercatat</div>
+              <div id="processFlowStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px]">
+                <span class="text-slate-400 italic">Belum ada alur proses</span>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -401,17 +433,17 @@
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-slate-700 dark:text-slate-200">Sensitivitas Deteksi Gerak</span>
-            <span id="sensitivityLabel" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">Sedang (3.5%)</span>
+            <span id="sensitivityLabel" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">Anti-Goyang (7.0%)</span>
           </div>
-          <input id="sensitivitySlider" type="range" min="1" max="12" step="0.5" value="3.5" class="w-full studio-slider cursor-pointer" />
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Geser ke kiri jika gerakan sangat halus, ke kanan jika kamera sedikit bergoyang.</p>
+          <input id="sensitivitySlider" type="range" min="1" max="20" step="0.5" value="7" class="w-full studio-slider cursor-pointer" />
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Nilai lebih besar = lebih kebal terhadap goyang/noise. Status baru berubah setelah stabil 0.4s.</p>
         </div>
 
         <div class="space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Riwayat Gerak & Diam (<span id="motionHistoryCount">0</span>)</h3>
-              <p class="text-[10px] text-slate-400 dark:text-slate-500">Tercatat otomatis setiap transisi objek</p>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">Tercatat otomatis setiap transisi stabil (≥ 0.4s)</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="exportMotionHistoryBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 transition active:scale-95">
@@ -532,7 +564,6 @@
           </table>
         </div>
 
-        <!-- Google Sheets Sync + Export CSV -->
         <div class="space-y-2">
           <button id="btnKirimGSheet" type="button" class="w-full min-h-[48px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-card transition active:scale-[0.98]">
             <i data-lucide="send" class="w-4 h-4"></i>
@@ -543,6 +574,10 @@
           <button id="exportReportBtn" type="button" class="w-full min-h-[48px] rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-card transition active:scale-[0.98]">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>Export Laporan Lengkap (.CSV)</span>
+          </button>
+
+          <button id="resetSessionStorageBtn" type="button" class="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 text-[11px] font-semibold transition">
+            Bersihkan Sesi Tersimpan Lokal
           </button>
         </div>
       </div>
@@ -576,6 +611,7 @@
     (function () {
       const GSHEET_WEBAPP_URL =
         "https://script.google.com/macros/s/AKfycbwjL1KzTa36iCicWKjFrzoeCUy1JvALLLRniu1BMaDOW9l5LbJixyaygaAbCrp2944/exec";
+      const STORAGE_KEY = "motiontime_pro_v2_session";
 
       const DEFAULT_ELEMENTS = [
         { name: 'Ambil Komponen', category: 'VA' },
@@ -610,12 +646,17 @@
         roiBox: null,
         spotlight: false,
 
-        sensitivity: 3.5,
+        sensitivity: 7.0,
         prevPixels: null,
         lastCheckMs: 0,
         isMoving: false,
         movingSec: 0,
         idleSec: 0,
+
+        pendingMotionType: null,
+        pendingSinceSec: null,
+        MOTION_HOLD_SEC: 0.4,
+        MIN_SEGMENT_SEC: 0.4,
 
         motionHistory: [],
         currentSegment: null,
@@ -674,6 +715,52 @@
         return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
+      function saveSession() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            elements: state.elements,
+            activeElementIdx: state.activeElementIdx,
+            cycle: state.cycle,
+            logs: state.logs,
+            motionHistory: state.motionHistory,
+            movingSegCount: state.movingSegCount,
+            idleSegCount: state.idleSegCount,
+            movingSec: state.movingSec,
+            idleSec: state.idleSec,
+            sensitivity: state.sensitivity,
+            sessionTitle: $('sessionTitle').value,
+            rating: $('ratingInput').value,
+            allowance: $('allowanceInput').value,
+            autoNext: $('autoNextToggle').checked
+          }));
+        } catch (e) { /* ignore storage quota */ }
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (Array.isArray(d.elements) && d.elements.length) state.elements = d.elements;
+          state.activeElementIdx = Math.min(d.activeElementIdx || 0, state.elements.length - 1);
+          state.cycle = d.cycle || 1;
+          if (Array.isArray(d.logs)) state.logs = d.logs;
+          if (Array.isArray(d.motionHistory)) state.motionHistory = d.motionHistory;
+          state.movingSegCount = d.movingSegCount || 0;
+          state.idleSegCount = d.idleSegCount || 0;
+          state.movingSec = d.movingSec || 0;
+          state.idleSec = d.idleSec || 0;
+          if (typeof d.sensitivity === 'number') {
+            state.sensitivity = d.sensitivity;
+            $('sensitivitySlider').value = d.sensitivity;
+          }
+          if (d.sessionTitle) $('sessionTitle').value = d.sessionTitle;
+          if (d.rating) $('ratingInput').value = d.rating;
+          if (d.allowance) $('allowanceInput').value = d.allowance;
+          $('autoNextToggle').checked = Boolean(d.autoNext);
+        } catch (e) { /* ignore parse error */ }
+      }
+
       function resizeOverlay() {
         const rect = mediaStage.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
@@ -716,9 +803,7 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // ==========================================
-      // TRANSPORT, SLOW-MO, FRAME STEP & ZOOM
-      // ==========================================
+      // Transport, Slow-Mo, Frame Step & Zoom
       function updatePlayUI(playing) {
         $('playPauseLabel').textContent = playing ? 'Jeda Video' : 'Putar Video';
         const icon = $('playPauseIcon');
@@ -734,9 +819,7 @@
       }
 
       function resetZoom() {
-        state.zoom = 1;
-        state.panX = 0;
-        state.panY = 0;
+        state.zoom = 1; state.panX = 0; state.panY = 0;
         $('zoomSlider').value = 1;
         applyTransform();
       }
@@ -753,22 +836,14 @@
           showToast('Upload video atau jalankan Demo terlebih dulu', 'warn');
           return;
         }
-        if (mainVideo.paused) {
-          mainVideo.play();
-          updatePlayUI(true);
-        } else {
-          mainVideo.pause();
-          updatePlayUI(false);
-        }
+        if (mainVideo.paused) { mainVideo.play(); updatePlayUI(true); }
+        else { mainVideo.pause(); updatePlayUI(false); }
       });
 
       function stepFrame(dir) {
         const fps = parseFloat($('fpsSelect').value) || 30;
         const dt = 1 / fps;
-        if (!mainVideo.paused) {
-          mainVideo.pause();
-          updatePlayUI(false);
-        }
+        if (!mainVideo.paused) { mainVideo.pause(); updatePlayUI(false); }
         if (state.isDemo) {
           state.demoCurrentSec = Math.max(0, state.demoCurrentSec + dir * dt);
         } else if (mainVideo.src) {
@@ -813,13 +888,10 @@
 
       $('videoScrubber').addEventListener('input', () => {
         if (state.isDemo) return;
-        const val = parseFloat($('videoScrubber').value) || 0;
-        mainVideo.currentTime = val;
+        mainVideo.currentTime = parseFloat($('videoScrubber').value) || 0;
       });
 
-      // ==========================================
-      // VIDEO UPLOAD & FACTORY DEMO
-      // ==========================================
+      // Video Upload & Factory Demo
       function setHeaderStatus(text, activeColor = 'bg-emerald-500') {
         $('videoStatusPill').textContent = text;
         $('statusDotHeader').className = `w-1.5 h-1.5 rounded-full shrink-0 ${activeColor}`;
@@ -842,10 +914,7 @@
       });
 
       function stopDemo() {
-        if (state.demoInterval) {
-          clearInterval(state.demoInterval);
-          state.demoInterval = null;
-        }
+        if (state.demoInterval) { clearInterval(state.demoInterval); state.demoInterval = null; }
         state.isDemo = false;
       }
 
@@ -853,8 +922,7 @@
         stopDemo();
         stopVirtualClip(false);
         const canvas = document.createElement('canvas');
-        canvas.width = 854;
-        canvas.height = 480;
+        canvas.width = 854; canvas.height = 480;
         const ctx = canvas.getContext('2d');
         const stream = canvas.captureStream(30);
 
@@ -878,7 +946,6 @@
 
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
-
           ctx.fillStyle = '#1e293b';
           ctx.fillRect(60, 210, 734, 90);
           ctx.strokeStyle = '#334155';
@@ -894,48 +961,24 @@
           ctx.fillText('STASIUN RAKIT', 380, 162);
 
           let x = 130, y = 255, phase = 'DIAM: MENUNGGU', color = '#f59e0b';
-          if (t >= 1.2 && t < 3.4) {
-            x = 130 + ((t - 1.2) / 2.2) * 297;
-            phase = 'BERGERAK: AMBIL KOMPONEN';
-            color = '#10b981';
-          } else if (t >= 3.4 && t < 5.8) {
-            x = 427 + Math.sin(t * 20) * 18;
-            y = 255 + Math.cos(t * 20) * 10;
-            phase = 'BERGERAK: PASANG & RAKIT';
-            color = '#10b981';
-          } else if (t >= 5.8 && t < 7.8) {
-            x = 427;
-            phase = 'DIAM: INSPEKSI / JEDA';
-            color = '#f59e0b';
-          } else if (t >= 7.8 && t < 9.5) {
-            x = 427 + ((t - 7.8) / 1.7) * 297;
-            phase = 'BERGERAK: KIRIM OUTPUT';
-            color = '#10b981';
-          }
+          if (t >= 1.2 && t < 3.4) { x = 130 + ((t - 1.2) / 2.2) * 297; phase = 'BERGERAK: AMBIL KOMPONEN'; color = '#10b981'; }
+          else if (t >= 3.4 && t < 5.8) { x = 427 + Math.sin(t * 20) * 18; y = 255 + Math.cos(t * 20) * 10; phase = 'BERGERAK: PASANG & RAKIT'; color = '#10b981'; }
+          else if (t >= 5.8 && t < 7.8) { x = 427; phase = 'DIAM: INSPEKSI / JEDA'; color = '#f59e0b'; }
+          else if (t >= 7.8 && t < 9.5) { x = 427 + ((t - 7.8) / 1.7) * 297; phase = 'BERGERAK: KIRIM OUTPUT'; color = '#10b981'; }
 
           ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(x, y, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 3;
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
 
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 15px Inter, sans-serif';
-          ctx.fillText(phase, 60, 52);
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '12px JetBrains Mono, monospace';
-          ctx.fillText(`SIMULASI t=${fmtTime(state.demoCurrentSec)}`, 60, 76);
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px Inter, sans-serif'; ctx.fillText(phase, 60, 52);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '12px JetBrains Mono, monospace'; ctx.fillText(`SIMULASI t=${fmtTime(state.demoCurrentSec)}`, 60, 76);
         }, 1000 / 30);
       }
 
       $('headerDemoBtn').addEventListener('click', startDemo);
       $('emptyDemoBtn').addEventListener('click', startDemo);
 
-      // ==========================================
-      // ROI LOCK, MOTION HISTORY & VIRTUAL CLIPS
-      // ==========================================
+      // ROI Lock, Debounced Motion Detection & Virtual Clips
       function activateDrawRoiMode() {
         if (!$('emptyVideoOverlay').classList.contains('hidden')) {
           showToast('Upload video atau jalankan Demo dulu', 'warn');
@@ -945,7 +988,6 @@
         $('roiDrawHint').classList.remove('hidden');
         showToast('Sentuh & seret kotak di atas objek pada video', 'warn');
       }
-
       $('quickLockRoiBtn').addEventListener('click', activateDrawRoiMode);
       $('drawRoiMainBtn').addEventListener('click', activateDrawRoiMode);
 
@@ -959,37 +1001,27 @@
       function resetMotionHistory() {
         state.motionHistory = [];
         state.currentSegment = null;
+        state.pendingMotionType = null;
+        state.pendingSinceSec = null;
         state.movingSegCount = 0;
         state.idleSegCount = 0;
         renderMotionHistory();
+        saveSession();
       }
 
       function finalizeCurrentMotionSegment(endSec) {
         if (!state.currentSegment) return;
         const dur = endSec - state.currentSegment.startSec;
-        if (dur >= 0.15) {
+        if (dur >= state.MIN_SEGMENT_SEC) {
           if (state.currentSegment.type === 'moving') {
             state.movingSegCount += 1;
-            state.motionHistory.push({
-              id: Date.now() + Math.random(),
-              label: `Gerak #${state.movingSegCount}`,
-              type: 'moving',
-              startSec: state.currentSegment.startSec,
-              endSec: endSec,
-              durationSec: dur
-            });
+            state.motionHistory.push({ id: Date.now() + Math.random(), label: `Gerak #${state.movingSegCount}`, type: 'moving', startSec: state.currentSegment.startSec, endSec, durationSec: dur });
           } else {
             state.idleSegCount += 1;
-            state.motionHistory.push({
-              id: Date.now() + Math.random(),
-              label: `Diam #${state.idleSegCount}`,
-              type: 'idle',
-              startSec: state.currentSegment.startSec,
-              endSec: endSec,
-              durationSec: dur
-            });
+            state.motionHistory.push({ id: Date.now() + Math.random(), label: `Diam #${state.idleSegCount}`, type: 'idle', startSec: state.currentSegment.startSec, endSec, durationSec: dur });
           }
           renderMotionHistory();
+          saveSession();
         }
         state.currentSegment = null;
       }
@@ -1026,14 +1058,8 @@
       }
 
       function playVirtualClip(startSec, endSec, label) {
-        if (!mainVideo.src && !mainVideo.srcObject) {
-          showToast('Upload video atau jalankan Demo terlebih dulu', 'warn');
-          return;
-        }
-        if (state.isDemo) {
-          showToast('Putar Klip membutuhkan file video lokal (bukan mode Demo live)', 'warn');
-          return;
-        }
+        if (!mainVideo.src && !mainVideo.srcObject) { showToast('Upload video atau jalankan Demo terlebih dulu', 'warn'); return; }
+        if (state.isDemo) { showToast('Putar Klip membutuhkan file video lokal (bukan mode Demo live)', 'warn'); return; }
         const safeStart = Math.max(0, Number(startSec) || 0);
         const safeEnd = Math.max(safeStart + 0.05, Number(endSec) || safeStart + 0.5);
         state.activeClip = { startSec: safeStart, endSec: safeEnd, label: label || 'Klip' };
@@ -1048,10 +1074,7 @@
       function stopVirtualClip(pauseVideo = true) {
         state.activeClip = null;
         $('activeClipBanner').classList.add('hidden');
-        if (pauseVideo && !mainVideo.paused) {
-          mainVideo.pause();
-          updatePlayUI(false);
-        }
+        if (pauseVideo && !mainVideo.paused) { mainVideo.pause(); updatePlayUI(false); }
       }
 
       $('loopClipToggleBtn').addEventListener('click', () => {
@@ -1062,10 +1085,7 @@
         showToast(state.loopClip ? 'Loop Klip Aktif' : 'Loop Klip Nonaktif', 'dark');
       });
 
-      $('stopClipBtn').addEventListener('click', () => {
-        stopVirtualClip(true);
-        showToast('Pemutaran klip dihentikan', 'dark');
-      });
+      $('stopClipBtn').addEventListener('click', () => { stopVirtualClip(true); showToast('Pemutaran klip dihentikan', 'dark'); });
 
       document.addEventListener('click', e => {
         const btn = e.target.closest('.play-clip-btn');
@@ -1075,7 +1095,7 @@
 
       $('resetMotionCountersBtn').addEventListener('click', () => {
         state.movingSec = 0; state.idleSec = 0; state.currentSegment = null;
-        updateMotionCards();
+        updateMotionCards(); saveSession();
         showToast('Hitungan bergerak/diam direset', 'dark');
       });
 
@@ -1085,14 +1105,9 @@
       });
 
       $('exportMotionHistoryBtn').addEventListener('click', () => {
-        if (state.motionHistory.length === 0) {
-          showToast('Belum ada riwayat untuk diekspor', 'warn');
-          return;
-        }
+        if (state.motionHistory.length === 0) { showToast('Belum ada riwayat untuk diekspor', 'warn'); return; }
         const rows = ['No,Label,Status,Mulai_Waktu,Selesai_Waktu,Mulai_s,Selesai_s,Durasi_s'];
-        state.motionHistory.forEach((seg, i) => {
-          rows.push(`${i + 1},"${seg.label}",${seg.type === 'moving' ? 'BERGERAK' : 'DIAM'},${fmtTime(seg.startSec)},${fmtTime(seg.endSec)},${seg.startSec.toFixed(3)},${seg.endSec.toFixed(3)},${seg.durationSec.toFixed(3)}`);
-        });
+        state.motionHistory.forEach((seg, i) => rows.push(`${i + 1},"${seg.label}",${seg.type === 'moving' ? 'BERGERAK' : 'DIAM'},${fmtTime(seg.startSec)},${fmtTime(seg.endSec)},${seg.startSec.toFixed(3)},${seg.endSec.toFixed(3)},${seg.durationSec.toFixed(3)}`));
         downloadCsv(rows.join('\n'), `Riwayat_Gerak_MotionTime_${new Date().toISOString().slice(0, 10)}.csv`);
         showToast('Riwayat gerak CSV diunduh', 'success');
       });
@@ -1100,113 +1115,81 @@
       $('clearRoiBtn').addEventListener('click', () => {
         state.roiBox = null; state.spotlight = false; state.prevPixels = null;
         state.movingSec = 0; state.idleSec = 0; state.isMoving = false;
-        state.currentSegment = null;
+        state.currentSegment = null; state.pendingMotionType = null; state.pendingSinceSec = null;
         $('motionHudBadge').classList.add('hidden');
         $('spotlightToggleBtn').classList.remove('bg-slate-900', 'text-white');
-        updateMotionCards();
-        drawRoi();
+        updateMotionCards(); drawRoi(); saveSession();
       });
+
+      function updateSensitivityLabel() {
+        const v = state.sensitivity;
+        const tag = v <= 3.5 ? 'Sensitif' : v <= 8.5 ? 'Anti-Goyang' : 'Longgar';
+        $('sensitivityLabel').textContent = `${tag} (${v.toFixed(1)}%)`;
+      }
 
       $('sensitivitySlider').addEventListener('input', () => {
         state.sensitivity = parseFloat($('sensitivitySlider').value);
-        const tag = state.sensitivity <= 2.5 ? 'Tinggi' : state.sensitivity <= 6 ? 'Sedang' : 'Rendah';
-        $('sensitivityLabel').textContent = `${tag} (${state.sensitivity}%)`;
+        updateSensitivityLabel(); saveSession();
       });
 
       function normPos(cx, cy) {
         const r = mediaStage.getBoundingClientRect();
-        return {
-          x: Math.max(0, Math.min(1, (cx - r.left) / r.width)),
-          y: Math.max(0, Math.min(1, (cy - r.top) / r.height))
-        };
+        return { x: Math.max(0, Math.min(1, (cx - r.left) / r.width)), y: Math.max(0, Math.min(1, (cy - r.top) / r.height)) };
       }
 
       function onDown(cx, cy) {
         if (state.isDrawRoiMode) {
-          state.isDrawingRoi = true;
-          state.roiStartNorm = normPos(cx, cy);
+          state.isDrawingRoi = true; state.roiStartNorm = normPos(cx, cy);
           state.roiBox = { x: state.roiStartNorm.x, y: state.roiStartNorm.y, w: 0, h: 0 };
           state.prevPixels = null;
         } else if (state.zoom > 1) {
-          state.isPanning = true;
-          state.panStartX = cx - state.panX;
-          state.panStartY = cy - state.panY;
+          state.isPanning = true; state.panStartX = cx - state.panX; state.panStartY = cy - state.panY;
         }
       }
       function onMove(cx, cy) {
         if (state.isDrawingRoi && state.roiStartNorm) {
           const p = normPos(cx, cy);
-          state.roiBox = {
-            x: Math.min(state.roiStartNorm.x, p.x),
-            y: Math.min(state.roiStartNorm.y, p.y),
-            w: Math.abs(p.x - state.roiStartNorm.x),
-            h: Math.abs(p.y - state.roiStartNorm.y)
-          };
+          state.roiBox = { x: Math.min(state.roiStartNorm.x, p.x), y: Math.min(state.roiStartNorm.y, p.y), w: Math.abs(p.x - state.roiStartNorm.x), h: Math.abs(p.y - state.roiStartNorm.y) };
           drawRoi();
         } else if (state.isPanning) {
-          state.panX = cx - state.panStartX;
-          state.panY = cy - state.panStartY;
-          applyTransform();
+          state.panX = cx - state.panStartX; state.panY = cy - state.panStartY; applyTransform();
         }
       }
       function onUp() {
         if (state.isDrawingRoi) {
-          state.isDrawingRoi = false;
-          state.isDrawRoiMode = false;
+          state.isDrawingRoi = false; state.isDrawRoiMode = false;
           $('roiDrawHint').classList.add('hidden');
           if (state.roiBox && state.roiBox.w > 0.03 && state.roiBox.h > 0.03) {
             state.movingSec = 0; state.idleSec = 0;
             $('motionHudBadge').classList.remove('hidden');
             showToast('Objek terkunci! Deteksi gerak aktif.', 'success');
-          } else {
-            state.roiBox = null;
-          }
-          drawRoi();
-          updateMotionCards();
+          } else { state.roiBox = null; }
+          drawRoi(); updateMotionCards();
         }
         state.isPanning = false;
       }
 
-      viewport.addEventListener('mousedown', e => {
-        if (!$('emptyVideoOverlay').classList.contains('hidden')) return;
-        onDown(e.clientX, e.clientY);
-      });
+      viewport.addEventListener('mousedown', e => { if (!$('emptyVideoOverlay').classList.contains('hidden')) return; onDown(e.clientX, e.clientY); });
       window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
       window.addEventListener('mouseup', onUp);
 
-      viewport.addEventListener('touchstart', e => {
-        if (!$('emptyVideoOverlay').classList.contains('hidden')) return;
-        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      viewport.addEventListener('touchmove', e => {
-        if (e.touches.length === 1 && (state.isDrawingRoi || state.isPanning)) {
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
+      viewport.addEventListener('touchstart', e => { if (!$('emptyVideoOverlay').classList.contains('hidden')) return; if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      viewport.addEventListener('touchmove', e => { if (e.touches.length === 1 && (state.isDrawingRoi || state.isPanning)) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       viewport.addEventListener('touchend', onUp);
 
       function drawRoi() {
         const w = overlayCanvas.width, h = overlayCanvas.height;
         overlayCtx.clearRect(0, 0, w, h);
         if (!state.roiBox) return;
-
-        const rx = state.roiBox.x * w, ry = state.roiBox.y * h;
-        const rw = state.roiBox.w * w, rh = state.roiBox.h * h;
-
+        const rx = state.roiBox.x * w, ry = state.roiBox.y * h, rw = state.roiBox.w * w, rh = state.roiBox.h * h;
         if (state.spotlight) {
-          overlayCtx.fillStyle = 'rgba(2, 6, 23, 0.72)';
-          overlayCtx.fillRect(0, 0, w, h);
+          overlayCtx.fillStyle = 'rgba(2, 6, 23, 0.72)'; overlayCtx.fillRect(0, 0, w, h);
           overlayCtx.clearRect(rx, ry, rw, rh);
         }
-
         const color = state.isMoving ? '#10b981' : '#f59e0b';
-        overlayCtx.strokeStyle = color;
-        overlayCtx.lineWidth = 2.5;
-        overlayCtx.strokeRect(rx, ry, rw, rh);
-
+        overlayCtx.strokeStyle = color; overlayCtx.lineWidth = 2.5; overlayCtx.strokeRect(rx, ry, rw, rh);
         const c = Math.min(14, rw * 0.25, rh * 0.25);
-        overlayCtx.lineWidth = 4;
-        overlayCtx.beginPath();
+        overlayCtx.lineWidth = 4; overlayCtx.beginPath();
         overlayCtx.moveTo(rx, ry + c); overlayCtx.lineTo(rx, ry); overlayCtx.lineTo(rx + c, ry);
         overlayCtx.moveTo(rx + rw - c, ry); overlayCtx.lineTo(rx + rw, ry); overlayCtx.lineTo(rx + rw, ry + c);
         overlayCtx.moveTo(rx, ry + rh - c); overlayCtx.lineTo(rx, ry + rh); overlayCtx.lineTo(rx + c, ry + rh);
@@ -1217,21 +1200,15 @@
       function updateMotionCards() {
         const total = state.movingSec + state.idleSec;
         const pct = total > 0 ? Math.round((state.movingSec / total) * 100) : 0;
-
         $('statMovingSec').textContent = `${state.movingSec.toFixed(2)}s`;
         $('statIdleSec').textContent = `${state.idleSec.toFixed(2)}s`;
         $('statActivityPct').textContent = `${pct}%`;
         $('activityBarMoving').style.width = `${pct}%`;
         $('hudMovingSec').textContent = state.movingSec.toFixed(2);
-
-        if (!state.roiBox) {
-          $('motionStateTitle').textContent = 'BELUM DIKUNCI';
-          $('motionStateSub').textContent = 'Gambar kotak di video untuk mulai melacak.';
-          return;
-        }
+        if (!state.roiBox) { $('motionStateTitle').textContent = 'BELUM DIKUNCI'; $('motionStateSub').textContent = 'Gambar kotak di video untuk mulai melacak.'; return; }
         $('motionStateTitle').textContent = state.isMoving ? 'BERGERAK' : 'DIAM / STOP';
         $('motionStateTitle').className = `text-xl font-extrabold mt-0.5 ${state.isMoving ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`;
-        $('motionStateSub').textContent = state.isMoving ? 'Perubahan piksel terdeteksi di dalam area.' : 'Objek diam / jeda proses.';
+        $('motionStateSub').textContent = state.isMoving ? 'Perubahan piksel stabil di dalam area.' : 'Objek diam / jeda proses.';
         $('motionHudDot').className = `w-2 h-2 rounded-full ${state.isMoving ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'}`;
         $('motionHudText').textContent = state.isMoving ? 'BERGERAK' : 'DIAM';
       }
@@ -1239,7 +1216,7 @@
       function sampleMotion(nowMs) {
         if (!state.roiBox || mainVideo.paused || mainVideo.readyState < 2) return;
         const dtReal = (nowMs - state.lastCheckMs) / 1000;
-        if (dtReal < 0.08) return;
+        if (dtReal < 0.16) return;
 
         const sw = sampleCanvas.width, sh = sampleCanvas.height;
         sampleCtx.drawImage(mainVideo, 0, 0, sw, sh);
@@ -1255,85 +1232,106 @@
             const pxCount = data.length / 4;
             for (let i = 0; i < data.length; i += 4) {
               const diff = Math.abs(data[i] - state.prevPixels[i]) + Math.abs(data[i + 1] - state.prevPixels[i + 1]) + Math.abs(data[i + 2] - state.prevPixels[i + 2]);
-              if (diff > 52) changed++;
+              if (diff > 110) changed++;
             }
             const pctChanged = (changed / pxCount) * 100;
-            state.isMoving = pctChanged >= state.sensitivity;
-
+            const rawMoving = pctChanged >= state.sensitivity;
             const currentVideoTime = getCurrentTime();
-            const segType = state.isMoving ? 'moving' : 'idle';
-            if (!state.currentSegment) {
-              state.currentSegment = { type: segType, startSec: currentVideoTime };
-            } else if (state.currentSegment.type !== segType) {
-              finalizeCurrentMotionSegment(currentVideoTime);
-              state.currentSegment = { type: segType, startSec: currentVideoTime };
-            }
 
             if (state.lastCheckMs > 0) {
               const realVideoDt = dtReal * (mainVideo.playbackRate || 1);
               if (state.isMoving) state.movingSec += realVideoDt;
               else state.idleSec += realVideoDt;
             }
-            updateMotionCards();
-            drawRoi();
+
+            const candidateType = rawMoving ? 'moving' : 'idle';
+            const currentType = state.isMoving ? 'moving' : 'idle';
+            if (candidateType !== currentType) {
+              if (state.pendingMotionType !== candidateType) {
+                state.pendingMotionType = candidateType;
+                state.pendingSinceSec = currentVideoTime;
+              } else if (currentVideoTime - state.pendingSinceSec >= state.MOTION_HOLD_SEC) {
+                state.isMoving = rawMoving;
+                finalizeCurrentMotionSegment(currentVideoTime);
+                state.currentSegment = { type: candidateType, startSec: currentVideoTime };
+                state.pendingMotionType = null;
+                state.pendingSinceSec = null;
+              }
+            } else {
+              state.pendingMotionType = null;
+              state.pendingSinceSec = null;
+              if (!state.currentSegment) state.currentSegment = { type: candidateType, startSec: currentVideoTime };
+            }
+
+            updateMotionCards(); drawRoi();
           }
           state.prevPixels = new Uint8ClampedArray(data);
         } catch (e) { /* skip frame */ }
         state.lastCheckMs = nowMs;
       }
 
-      // Main RAF Loop
       function loop(nowMs) {
         const t = getCurrentTime();
         $('timecodeDisplay').textContent = fmtTime(t);
         $('decimalSecDisplay').textContent = t.toFixed(3);
-        if (!state.isDemo && !mainVideo.paused && Number.isFinite(mainVideo.duration)) {
-          $('videoScrubber').value = t;
+        if (!state.isDemo && !mainVideo.paused && Number.isFinite(mainVideo.duration)) $('videoScrubber').value = t;
+        if (state.activeClip && !mainVideo.paused && !state.isDemo && t >= state.activeClip.endSec) {
+          if (state.loopClip) mainVideo.currentTime = state.activeClip.startSec;
+          else { mainVideo.currentTime = state.activeClip.endSec; mainVideo.pause(); updatePlayUI(false); }
         }
-        if (state.activeClip && !mainVideo.paused && !state.isDemo) {
-          if (t >= state.activeClip.endSec) {
-            if (state.loopClip) {
-              mainVideo.currentTime = state.activeClip.startSec;
-            } else {
-              mainVideo.currentTime = state.activeClip.endSec;
-              mainVideo.pause();
-              updatePlayUI(false);
-            }
-          }
-        }
-        if (state.isRecording && state.segStartSec !== null) {
-          $('segLiveReadout').textContent = `${Math.max(0, t - state.segStartSec).toFixed(3)} dtk`;
-        }
+        if (state.isRecording && state.segStartSec !== null) $('segLiveReadout').textContent = `${Math.max(0, t - state.segStartSec).toFixed(3)} dtk`;
         sampleMotion(nowMs);
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
 
-      // ==========================================
-      // PROCESS ELEMENTS & STOPWATCH RECORDING
-      // ==========================================
-      function renderElementsSelect() {
-        const sel = $('activeElementSelect');
-        sel.innerHTML = '';
-        state.elements.forEach((el, idx) => {
-          const opt = document.createElement('option');
-          opt.value = idx;
-          opt.textContent = `${idx + 1}. ${el.name} [${el.category}]`;
-          if (idx === state.activeElementIdx) opt.selected = true;
-          sel.appendChild(opt);
-        });
+      // Process Elements (Combo Box + Datalist + Flow Strip) & Stopwatch
+      function syncElementDatalist(selectedName) {
+        const dl = $('processElementList');
+        if (dl) dl.innerHTML = state.elements.map(el => `<option value="${escapeHtml(el.name)}"></option>`).join('');
+        const current = state.elements[state.activeElementIdx] || state.elements[0];
+        if (selectedName !== undefined) $('activeElementInput').value = selectedName;
+        else if (!$('activeElementInput').value && current) $('activeElementInput').value = current.name;
+        if (current) $('activeElementCat').value = current.category;
       }
-      $('activeElementSelect').addEventListener('change', () => {
-        state.activeElementIdx = parseInt($('activeElementSelect').value, 10) || 0;
-      });
-      $('cycleMinusBtn').addEventListener('click', () => {
-        state.cycle = Math.max(1, state.cycle - 1);
-        $('cycleBadge').textContent = state.cycle;
-      });
-      $('cyclePlusBtn').addEventListener('click', () => {
-        state.cycle += 1;
-        $('cycleBadge').textContent = state.cycle;
-      });
+
+      function getActiveProcessInput() {
+        const rawName = ($('activeElementInput').value || '').trim();
+        const category = $('activeElementCat').value || 'VA';
+        const fallback = state.elements[state.activeElementIdx] || { name: 'Proses', category: 'VA' };
+        const name = rawName || fallback.name;
+
+        const foundIdx = state.elements.findIndex(e => e.name.toLowerCase() === name.toLowerCase());
+        if (foundIdx >= 0) {
+          state.activeElementIdx = foundIdx;
+          state.elements[foundIdx].category = category;
+        } else if (rawName) {
+          state.elements.push({ name, category });
+          state.activeElementIdx = state.elements.length - 1;
+          syncElementDatalist(name);
+        }
+        return { name, category };
+      }
+
+      function renderProcessFlow() {
+        const strip = $('processFlowStrip');
+        if (!strip) return;
+        if (!state.logs.length) { strip.innerHTML = `<span class="text-slate-400 italic">Belum ada alur proses</span>`; return; }
+        const tone = {
+          VA: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+          NVA: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+          Delay: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'
+        };
+        strip.innerHTML = state.logs.slice(-8).map((l, idx, arr) => {
+          const arrow = idx < arr.length - 1 ? `<span class="text-slate-300 dark:text-slate-600 font-bold">→</span>` : '';
+          return `<span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg border font-semibold ${tone[l.category] || tone.VA}"><span class="font-mono text-[10px] opacity-75">S${l.cycle}</span><span>${escapeHtml(l.name)}</span><span class="font-mono text-[10px]">${l.durationSec.toFixed(1)}s</span></span>${arrow}`;
+        }).join('');
+      }
+
+      $('cycleMinusBtn').addEventListener('click', () => { state.cycle = Math.max(1, state.cycle - 1); $('cycleBadge').textContent = state.cycle; saveSession(); });
+      $('cyclePlusBtn').addEventListener('click', () => { state.cycle += 1; $('cycleBadge').textContent = state.cycle; saveSession(); });
+      $('sessionTitle').addEventListener('input', saveSession);
+      $('autoNextToggle').addEventListener('change', saveSession);
 
       function updateLapButtonUI() {
         if (!state.isRecording) {
@@ -1348,83 +1346,52 @@
       function recordLap(continueNext) {
         const now = getCurrentTime();
         if (!state.isRecording) {
-          state.isRecording = true;
-          state.segStartSec = now;
+          state.isRecording = true; state.segStartSec = now;
           $('segStartReadout').textContent = fmtTime(now);
-          updateLapButtonUI();
-          return;
+          updateLapButtonUI(); return;
         }
-        const el = state.elements[state.activeElementIdx] || { name: 'Proses', category: 'VA' };
+        const el = getActiveProcessInput();
         const dur = Math.max(0, now - state.segStartSec);
-        state.logs.push({
-          id: Date.now() + Math.random(),
-          cycle: state.cycle,
-          name: el.name,
-          category: el.category,
-          startSec: state.segStartSec,
-          endSec: now,
-          durationSec: dur
-        });
+        state.logs.push({ id: Date.now() + Math.random(), cycle: state.cycle, name: el.name, category: el.category, startSec: state.segStartSec, endSec: now, durationSec: dur });
 
-        state.activeElementIdx += 1;
-        if (state.activeElementIdx >= state.elements.length) {
-          state.activeElementIdx = 0;
-          state.cycle += 1;
-          $('cycleBadge').textContent = state.cycle;
+        if ($('autoNextToggle').checked) {
+          state.activeElementIdx += 1;
+          if (state.activeElementIdx >= state.elements.length) {
+            state.activeElementIdx = 0; state.cycle += 1; $('cycleBadge').textContent = state.cycle;
+          }
+          syncElementDatalist(state.elements[state.activeElementIdx].name);
         }
-        $('activeElementSelect').value = state.activeElementIdx;
 
         if (continueNext) {
-          state.segStartSec = now;
-          $('segStartReadout').textContent = fmtTime(now);
-          showToast(`Tercatat ${dur.toFixed(3)}s → Lanjut berikutnya`, 'success');
+          state.segStartSec = now; $('segStartReadout').textContent = fmtTime(now);
+          showToast(`Tercatat ${dur.toFixed(3)}s → Lanjut`, 'success');
         } else {
-          state.isRecording = false;
-          state.segStartSec = null;
-          $('segStartReadout').textContent = '--:--.---';
-          $('segLiveReadout').textContent = `${dur.toFixed(3)} dtk`;
+          state.isRecording = false; state.segStartSec = null;
+          $('segStartReadout').textContent = '--:--.---'; $('segLiveReadout').textContent = `${dur.toFixed(3)} dtk`;
           showToast(`Selesai: ${el.name} (${dur.toFixed(3)}s)`, 'success');
         }
-        updateLapButtonUI();
-        updateBadges();
-        renderLogs();
-        renderAnalytics();
+        updateLapButtonUI(); updateBadges(); renderLogs(); renderProcessFlow(); renderAnalytics(); saveSession();
       }
 
       $('mainLapActionBtn').addEventListener('click', () => recordLap(true));
-      $('finishOnlyBtn').addEventListener('click', () => {
-        if (!state.isRecording) { showToast('Belum ada proses yang berjalan', 'warn'); return; }
-        recordLap(false);
-      });
+      $('finishOnlyBtn').addEventListener('click', () => { if (!state.isRecording) { showToast('Belum ada proses yang berjalan', 'warn'); return; } recordLap(false); });
       $('undoBtn').addEventListener('click', () => {
         if (state.logs.length === 0) { showToast('Belum ada catatan untuk di-undo', 'warn'); return; }
         const last = state.logs.pop();
-        updateBadges();
-        renderLogs();
-        renderAnalytics();
+        updateBadges(); renderLogs(); renderProcessFlow(); renderAnalytics(); saveSession();
         showToast(`Undo: ${last.name}`, 'dark');
       });
 
       function updateBadges() {
         const n = state.logs.length;
-        $('desktopDataBadge').textContent = n;
-        $('logCountText').textContent = n;
-        const mBadge = $('mobileDataBadge');
-        mBadge.textContent = n;
-        mBadge.classList.toggle('hidden', n === 0);
+        $('desktopDataBadge').textContent = n; $('logCountText').textContent = n;
+        const mBadge = $('mobileDataBadge'); mBadge.textContent = n; mBadge.classList.toggle('hidden', n === 0);
       }
 
       function renderLogs() {
         const box = $('logsListContainer');
-        if (state.logs.length === 0) {
-          box.innerHTML = `<div class="text-xs text-slate-400 italic py-6 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">Belum ada proses yang dicatat.</div>`;
-          return;
-        }
-        const badgeMap = {
-          VA: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400',
-          NVA: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400',
-          Delay: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
-        };
+        if (state.logs.length === 0) { box.innerHTML = `<div class="text-xs text-slate-400 italic py-6 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">Belum ada proses yang dicatat.</div>`; return; }
+        const badgeMap = { VA: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', NVA: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', Delay: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400' };
         box.innerHTML = [...state.logs].reverse().map(l => `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
             <div class="min-w-0">
@@ -1447,10 +1414,8 @@
       }
 
       $('clearLogsBtn').addEventListener('click', () => {
-        state.logs = []; state.cycle = 1; state.activeElementIdx = 0;
-        $('cycleBadge').textContent = '1';
-        $('activeElementSelect').value = '0';
-        updateBadges(); renderLogs(); renderAnalytics();
+        state.logs = []; state.cycle = 1; state.activeElementIdx = 0; $('cycleBadge').textContent = '1';
+        updateBadges(); renderLogs(); renderProcessFlow(); renderAnalytics(); saveSession();
         showToast('Semua log dihapus', 'dark');
       });
 
@@ -1459,18 +1424,17 @@
         const name = $('newElementName').value.trim();
         if (!name) return;
         state.elements.push({ name, category: $('newElementCat').value });
+        state.activeElementIdx = state.elements.length - 1;
         $('newElementName').value = '';
-        renderElementsSelect();
+        syncElementDatalist(name); saveSession();
         showToast(`Elemen "${name}" ditambahkan`, 'success');
       });
 
       function downloadCsv(content, filename) {
         const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename;
-        document.body.appendChild(a); a.click(); a.remove();
-        URL.revokeObjectURL(url);
+        const a = document.createElement('a'); a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       }
 
       $('downloadTemplateBtn').addEventListener('click', () => {
@@ -1489,8 +1453,7 @@
           const next = [];
           lines.forEach((ln, idx) => {
             if (idx === 0 && /nama|element/i.test(ln)) return;
-            const sep = ln.includes(';') ? ';' : ',';
-            const cols = ln.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+            const cols = ln.split(ln.includes(';') ? ';' : ',').map(c => c.replace(/^"|"$/g, '').trim());
             if (cols[1]) {
               const cat = ['VA', 'NVA', 'Delay'].find(k => k.toLowerCase() === (cols[2] || '').toLowerCase()) || 'VA';
               next.push({ name: cols[1], category: cat });
@@ -1498,136 +1461,62 @@
           });
           if (next.length > 0) {
             state.elements = next; state.activeElementIdx = 0;
-            renderElementsSelect();
+            syncElementDatalist(next[0].name); saveSession();
             showToast(`${next.length} elemen dimuat dari template`, 'success');
-          } else {
-            showToast('Format CSV tidak valid', 'error');
-          }
+          } else showToast('Format CSV tidak valid', 'error');
         };
-        r.readAsText(file);
-        e.target.value = '';
+        r.readAsText(file); e.target.value = '';
       });
 
-      // ==========================================
-      // ANALYTICS, STANDARD TIME & REPORT EXPORT
-      // ==========================================
+      // Analytics, Standard Time & Export
       function calcStats() {
         const rating = (parseFloat($('ratingInput').value) || 100) / 100;
         const allow = (parseFloat($('allowanceInput').value) || 0) / 100;
         let va = 0, nva = 0, del = 0;
         const map = new Map();
-
         state.logs.forEach(l => {
-          if (l.category === 'VA') va += l.durationSec;
-          else if (l.category === 'NVA') nva += l.durationSec;
-          else del += l.durationSec;
-
+          if (l.category === 'VA') va += l.durationSec; else if (l.category === 'NVA') nva += l.durationSec; else del += l.durationSec;
           if (!map.has(l.name)) map.set(l.name, { name: l.name, category: l.category, arr: [] });
           map.get(l.name).arr.push(l.durationSec);
         });
-
         let totalNorm = 0, totalStd = 0;
         const rows = [];
         map.forEach(item => {
-          const n = item.arr.length;
-          const min = Math.min(...item.arr);
-          const max = Math.max(...item.arr);
+          const n = item.arr.length, min = Math.min(...item.arr), max = Math.max(...item.arr);
           const avg = item.arr.reduce((a, b) => a + b, 0) / n;
-          const norm = avg * rating;
-          const std = norm * (1 + allow);
-          totalNorm += norm;
-          totalStd += std;
+          const norm = avg * rating, std = norm * (1 + allow);
+          totalNorm += norm; totalStd += std;
           rows.push({ ...item, n, min, max, avg, norm, std });
         });
-
         const total = va + nva + del;
-        return {
-          rows, totalNorm, totalStd, rating, allow,
-          pctVA: total > 0 ? (va / total) * 100 : 0,
-          pctNVA: total > 0 ? (nva / total) * 100 : 0,
-          pctDelay: total > 0 ? (del / total) * 100 : 0
-        };
+        return { rows, totalNorm, totalStd, rating, allow, pctVA: total ? (va / total) * 100 : 0, pctNVA: total ? (nva / total) * 100 : 0, pctDelay: total ? (del / total) * 100 : 0 };
       }
 
       function renderAnalytics() {
         const s = calcStats();
-        $('heroStdTime').textContent = `${s.totalStd.toFixed(3)} dtk`;
-        $('heroNormalTime').textContent = `${s.totalNorm.toFixed(3)}s`;
-        $('barVA').style.width = `${s.pctVA}%`;
-        $('barNVA').style.width = `${s.pctNVA}%`;
-        $('barDelay').style.width = `${s.pctDelay}%`;
-        $('pctVA').textContent = `${s.pctVA.toFixed(0)}%`;
-        $('pctNVA').textContent = `${s.pctNVA.toFixed(0)}%`;
-        $('pctDelay').textContent = `${s.pctDelay.toFixed(0)}%`;
-
+        $('heroStdTime').textContent = `${s.totalStd.toFixed(3)} dtk`; $('heroNormalTime').textContent = `${s.totalNorm.toFixed(3)}s`;
+        $('barVA').style.width = `${s.pctVA}%`; $('barNVA').style.width = `${s.pctNVA}%`; $('barDelay').style.width = `${s.pctDelay}%`;
+        $('pctVA').textContent = `${s.pctVA.toFixed(0)}%`; $('pctNVA').textContent = `${s.pctNVA.toFixed(0)}%`; $('pctDelay').textContent = `${s.pctDelay.toFixed(0)}%`;
         const tbody = $('statsTableBody');
-        if (s.rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 italic">Belum ada data observasi.</td></tr>`;
-          return;
-        }
-        tbody.innerHTML = s.rows.map(r => `
-          <tr>
-            <td class="p-2.5 font-semibold">${escapeHtml(r.name)}<div class="text-[10px] text-slate-400">${r.category}</div></td>
-            <td class="p-2.5 text-center font-mono">${r.n}</td>
-            <td class="p-2.5 text-right font-mono">${r.min.toFixed(2)}</td>
-            <td class="p-2.5 text-right font-mono">${r.max.toFixed(2)}</td>
-            <td class="p-2.5 text-right font-mono font-semibold">${r.avg.toFixed(2)}</td>
-            <td class="p-2.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">${r.std.toFixed(2)}</td>
-          </tr>
-        `).join('');
+        if (s.rows.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400 italic">Belum ada data observasi.</td></tr>`; return; }
+        tbody.innerHTML = s.rows.map(r => `<tr><td class="p-2.5 font-semibold">${escapeHtml(r.name)}<div class="text-[10px] text-slate-400">${r.category}</div></td><td class="p-2.5 text-center font-mono">${r.n}</td><td class="p-2.5 text-right font-mono">${r.min.toFixed(2)}</td><td class="p-2.5 text-right font-mono">${r.max.toFixed(2)}</td><td class="p-2.5 text-right font-mono font-semibold">${r.avg.toFixed(2)}</td><td class="p-2.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">${r.std.toFixed(2)}</td></tr>`).join('');
       }
 
-      $('ratingInput').addEventListener('input', renderAnalytics);
-      $('allowanceInput').addEventListener('input', renderAnalytics);
+      $('ratingInput').addEventListener('input', () => { renderAnalytics(); saveSession(); });
+      $('allowanceInput').addEventListener('input', () => { renderAnalytics(); saveSession(); });
 
-      // ==========================================
-      // KIRIM KE GOOGLE SHEETS (APPS SCRIPT)
-      // ==========================================
+      // Kirim ke Google Sheets
       $('btnKirimGSheet').addEventListener('click', async () => {
-        const statusEl = $('gsheetStatus');
-        const btn = $('btnKirimGSheet');
-
+        const statusEl = $('gsheetStatus'), btn = $('btnKirimGSheet');
         const rows = [
-          ...state.logs.map((l, i) => ({
-            tipe_log: 'MANUAL_PROSES',
-            urutan: i + 1,
-            nama_elemen: l.name,
-            kategori: l.category,
-            mulai_sec: Number(l.startSec.toFixed(3)),
-            selesai_sec: Number(l.endSec.toFixed(3)),
-            durasi_sec: Number(l.durationSec.toFixed(3))
-          })),
-          ...state.motionHistory.map((seg, i) => ({
-            tipe_log: seg.type === 'idle' ? 'AUTO_DIAM' : 'AUTO_GERAK',
-            urutan: i + 1,
-            nama_elemen: seg.label,
-            kategori: seg.type === 'idle' ? 'Diam' : 'Gerak',
-            mulai_sec: Number(seg.startSec.toFixed(3)),
-            selesai_sec: Number(seg.endSec.toFixed(3)),
-            durasi_sec: Number(seg.durationSec.toFixed(3))
-          }))
+          ...state.logs.map((l, i) => ({ tipe_log: 'MANUAL_PROSES', urutan: i + 1, nama_elemen: l.name, kategori: l.category, mulai_sec: Number(l.startSec.toFixed(3)), selesai_sec: Number(l.endSec.toFixed(3)), durasi_sec: Number(l.durationSec.toFixed(3)) })),
+          ...state.motionHistory.map((seg, i) => ({ tipe_log: seg.type === 'idle' ? 'AUTO_DIAM' : 'AUTO_GERAK', urutan: i + 1, nama_elemen: seg.label, kategori: seg.type === 'idle' ? 'Diam' : 'Gerak', mulai_sec: Number(seg.startSec.toFixed(3)), selesai_sec: Number(seg.endSec.toFixed(3)), durasi_sec: Number(seg.durationSec.toFixed(3)) }))
         ];
-
-        if (rows.length === 0) {
-          statusEl.textContent = 'Belum ada data proses atau riwayat gerak untuk dikirim.';
-          statusEl.className = 'text-[11px] text-center text-amber-600 dark:text-amber-400 min-h-[16px]';
-          showToast('Belum ada data untuk dikirim', 'warn');
-          return;
-        }
-
+        if (!rows.length) { statusEl.textContent = 'Belum ada data proses atau riwayat gerak untuk dikirim.'; showToast('Belum ada data untuk dikirim', 'warn'); return; }
         const judulSesi = ($('sessionTitle').value || '').trim() || `MotionTime ${new Date().toLocaleDateString('id-ID')}`;
-        btn.disabled = true;
-        btn.classList.add('opacity-70');
-        statusEl.textContent = 'Mengirim ke Google Sheets...';
-        statusEl.className = 'text-[11px] text-center text-slate-500 dark:text-slate-400 min-h-[16px]';
-
+        btn.disabled = true; btn.classList.add('opacity-70'); statusEl.textContent = 'Mengirim ke Google Sheets...';
         try {
-          await fetch(GSHEET_WEBAPP_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ judul_sesi: judulSesi, rows })
-          });
+          await fetch(GSHEET_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ judul_sesi: judulSesi, rows }) });
           statusEl.textContent = `Terkirim (${rows.length} baris) ke tab DATA_MOTION.`;
           statusEl.className = 'text-[11px] text-center text-emerald-600 dark:text-emerald-400 font-semibold min-h-[16px]';
           showToast(`Berhasil kirim ${rows.length} baris ke GSheet`, 'success');
@@ -1635,25 +1524,13 @@
           statusEl.textContent = `Gagal kirim: ${err.message}`;
           statusEl.className = 'text-[11px] text-center text-rose-600 dark:text-rose-400 min-h-[16px]';
           showToast('Gagal kirim ke Google Sheets', 'error');
-        } finally {
-          btn.disabled = false;
-          btn.classList.remove('opacity-70');
-        }
+        } finally { btn.disabled = false; btn.classList.remove('opacity-70'); }
       });
 
       $('exportReportBtn').addEventListener('click', () => {
-        if (state.logs.length === 0) { showToast('Belum ada data untuk diekspor', 'warn'); return; }
+        if (!state.logs.length) { showToast('Belum ada data untuk diekspor', 'warn'); return; }
         const s = calcStats();
-        const out = [
-          'LAPORAN MOTIONTIME PRO - TIME & MOTION STUDY',
-          `Rating Factor (%),${(s.rating * 100).toFixed(0)}`,
-          `Allowance (%),${(s.allow * 100).toFixed(0)}`,
-          `Total Waktu Normal (s),${s.totalNorm.toFixed(3)}`,
-          `Total Waktu Baku (s),${s.totalStd.toFixed(3)}`,
-          '',
-          'RINGKASAN PER ELEMEN',
-          'Elemen,Kategori,Jumlah,Min_s,Max_s,Avg_s,Waktu_Normal_s,Waktu_Baku_s'
-        ];
+        const out = ['LAPORAN MOTIONTIME PRO - TIME & MOTION STUDY', `Rating Factor (%),${(s.rating * 100).toFixed(0)}`, `Allowance (%),${(s.allow * 100).toFixed(0)}`, `Total Waktu Normal (s),${s.totalNorm.toFixed(3)}`, `Total Waktu Baku (s),${s.totalStd.toFixed(3)}`, '', 'RINGKASAN PER ELEMEN', 'Elemen,Kategori,Jumlah,Min_s,Max_s,Avg_s,Waktu_Normal_s,Waktu_Baku_s'];
         s.rows.forEach(r => out.push(`"${r.name.replace(/"/g, '""')}",${r.category},${r.n},${r.min.toFixed(3)},${r.max.toFixed(3)},${r.avg.toFixed(3)},${r.norm.toFixed(3)},${r.std.toFixed(3)}`));
         out.push('', 'LOG DETAIL', 'Siklus,Elemen,Kategori,Mulai_s,Selesai_s,Durasi_s');
         state.logs.forEach(l => out.push(`${l.cycle},"${l.name.replace(/"/g, '""')}",${l.category},${l.startSec.toFixed(3)},${l.endSec.toFixed(3)},${l.durationSec.toFixed(3)}`));
@@ -1661,7 +1538,15 @@
         showToast('Laporan CSV berhasil diunduh', 'success');
       });
 
-      // Keyboard Shortcuts
+      $('resetSessionStorageBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state.logs = []; state.motionHistory = []; state.movingSec = 0; state.idleSec = 0;
+        state.movingSegCount = 0; state.idleSegCount = 0; state.cycle = 1;
+        $('cycleBadge').textContent = '1';
+        updateBadges(); updateMotionCards(); renderLogs(); renderMotionHistory(); renderProcessFlow(); renderAnalytics();
+        showToast('Sesi tersimpan lokal dibersihkan', 'dark');
+      });
+
       window.addEventListener('keydown', e => {
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
         if (e.code === 'Space') { e.preventDefault(); $('playPauseBtn').click(); }
@@ -1671,8 +1556,16 @@
       });
 
       // Init
-      renderElementsSelect();
+      loadSession();
+      $('cycleBadge').textContent = state.cycle;
+      syncElementDatalist();
+      updateSensitivityLabel();
       updateBadges();
+      updateMotionCards();
+      renderLogs();
+      renderMotionHistory();
+      renderProcessFlow();
+      renderAnalytics();
       resizeOverlay();
     })();
   </script>
