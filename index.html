@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>MotionTime Pro — Time & Motion Study Studio</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -77,7 +74,7 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- TOP APP HEADER -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
         <i data-lucide="timer" class="w-5 h-5"></i>
@@ -118,14 +115,14 @@
   <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
 
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:gap-5 lg:p-5 pb-20 lg:pb-6">
+  <main class="flex-1 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:gap-5 lg:p-5 pb-24 lg:pb-6">
 
     <!-- LEFT COLUMN: STICKY VIDEO STAGE -->
     <section class="lg:col-span-7 flex flex-col sticky top-[57px] lg:static z-30 bg-white dark:bg-slate-900 lg:rounded-3xl border-b lg:border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden self-start w-full">
 
-      <div id="viewportContainer" class="relative w-full aspect-video max-h-[38vh] sm:max-h-[44vh] lg:max-h-[58vh] bg-slate-950 overflow-hidden touch-canvas flex items-center justify-center">
-        <div id="mediaStage" class="relative w-full h-full flex items-center justify-center origin-center">
-          <video id="mainVideo" playsinline muted preload="metadata" class="w-full h-full object-contain pointer-events-none"></video>
+      <div id="viewportContainer" class="relative w-full aspect-video max-h-[36vh] sm:max-h-[42vh] lg:max-h-[58vh] bg-slate-950 overflow-hidden touch-canvas flex items-center justify-center">
+        <div id="mediaStage" class="relative w-full h-full flex items-center justify-center origin-center will-change-transform">
+          <video id="mainVideo" playsinline webkit-playsinline muted preload="auto" class="w-full h-full object-contain pointer-events-none bg-slate-950"></video>
           <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
         </div>
 
@@ -153,7 +150,7 @@
         </div>
 
         <!-- Top-Left Live ROI Motion Pill -->
-        <div id="motionHudBadge" class="hidden absolute top-2.5 left-2.5 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-slate-950/80 border border-white/15 backdrop-blur-md text-[11px] text-white shadow-lg">
+        <div id="motionHudBadge" class="hidden absolute top-2.5 left-2.5 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-slate-950/85 border border-white/15 backdrop-blur-md text-[11px] text-white shadow-lg">
           <span id="motionHudDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="motionHudText" class="font-bold tracking-wide">DIAM</span>
           <span class="text-white/30">|</span>
@@ -162,8 +159,8 @@
 
         <!-- Top-Right Zoom Badge -->
         <div id="zoomHudPill" class="hidden absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
-          <span id="zoomBadgeText" class="px-2 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[11px] font-mono font-bold text-white backdrop-blur-md">1.0x</span>
-          <button id="zoomResetHudBtn" type="button" class="px-2 py-1 rounded-full bg-white/90 hover:bg-white text-slate-900 text-[11px] font-bold shadow">Reset</button>
+          <span id="zoomBadgeText" class="px-2 py-1 rounded-full bg-slate-950/85 border border-white/15 text-[11px] font-mono font-bold text-white backdrop-blur-md">1.0x</span>
+          <button id="zoomResetHudBtn" type="button" class="px-2 py-1 rounded-full bg-white/95 hover:bg-white text-slate-900 text-[11px] font-bold shadow">Reset</button>
         </div>
 
         <!-- Bottom Hint Banner when drawing ROI -->
@@ -219,7 +216,7 @@
           <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">← / →</kbd> -1F / +1F</span>
           <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Enter</kbd> Catat / Lanjut</span>
         </div>
-        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Waktu Asli 100% Stabil</span>
+        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Auto-Save Lokal Aktif</span>
       </div>
     </section>
 
@@ -304,7 +301,6 @@
             <input id="sessionTitle" type="text" placeholder="Mis. LPP02 - Operator 1" class="w-full min-h-[40px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-emerald-500" />
           </div>
 
-          <!-- Combo Box Nama Proses + Kategori + Auto-Lanjut -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="activeElementInput" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nama Proses (Ketik / Pilih)</label>
@@ -332,7 +328,6 @@
               </select>
             </div>
 
-            <!-- Visual Flow Strip -->
             <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Flow Proses Tercatat</div>
               <div id="processFlowStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px]">
@@ -664,7 +659,8 @@
         idleSegCount: 0,
 
         activeClip: null,
-        loopClip: false
+        loopClip: false,
+        clipSeekToken: 0
       };
 
       const $ = id => document.getElementById(id);
@@ -769,7 +765,11 @@
           drawRoi();
         }
       }
-      window.addEventListener('resize', resizeOverlay);
+      if (window.ResizeObserver) {
+        new ResizeObserver(resizeOverlay).observe(mediaStage);
+      } else {
+        window.addEventListener('resize', resizeOverlay);
+      }
 
       // Theme Toggle
       $('themeToggleBtn').addEventListener('click', () => {
@@ -803,6 +803,28 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
+      // Safe Seek Helper (fixes blank/invisible frame on clip preview)
+      function seekVideoTo(sec, onDone) {
+        const token = ++state.clipSeekToken;
+        const target = Math.max(0, Number(sec) || 0);
+        let finished = false;
+        const finish = () => {
+          if (finished || token !== state.clipSeekToken) return;
+          finished = true;
+          mainVideo.removeEventListener('seeked', onSeeked);
+          if (typeof onDone === 'function') onDone();
+        };
+        const onSeeked = () => finish();
+        mainVideo.addEventListener('seeked', onSeeked, { once: true });
+        try {
+          mainVideo.currentTime = target;
+        } catch (e) {
+          finish();
+          return;
+        }
+        setTimeout(finish, 350);
+      }
+
       // Transport, Slow-Mo, Frame Step & Zoom
       function updatePlayUI(playing) {
         $('playPauseLabel').textContent = playing ? 'Jeda Video' : 'Putar Video';
@@ -811,7 +833,17 @@
         refreshIcons();
       }
 
+      function clampPan() {
+        if (state.zoom <= 1) { state.panX = 0; state.panY = 0; return; }
+        const r = viewport.getBoundingClientRect();
+        const maxX = (r.width * (state.zoom - 1)) / 2;
+        const maxY = (r.height * (state.zoom - 1)) / 2;
+        state.panX = Math.max(-maxX, Math.min(maxX, state.panX));
+        state.panY = Math.max(-maxY, Math.min(maxY, state.panY));
+      }
+
       function applyTransform() {
+        clampPan();
         mediaStage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
         $('zoomValueLabel').textContent = `${state.zoom.toFixed(1)}x`;
         $('zoomBadgeText').textContent = `${state.zoom.toFixed(1)}x`;
@@ -826,7 +858,6 @@
 
       $('zoomSlider').addEventListener('input', () => {
         state.zoom = parseFloat($('zoomSlider').value) || 1;
-        if (state.zoom <= 1) { state.panX = 0; state.panY = 0; }
         applyTransform();
       });
       $('zoomResetHudBtn').addEventListener('click', resetZoom);
@@ -836,8 +867,13 @@
           showToast('Upload video atau jalankan Demo terlebih dulu', 'warn');
           return;
         }
-        if (mainVideo.paused) { mainVideo.play(); updatePlayUI(true); }
-        else { mainVideo.pause(); updatePlayUI(false); }
+        if (mainVideo.paused) {
+          mainVideo.play().catch(() => {});
+          updatePlayUI(true);
+        } else {
+          mainVideo.pause();
+          updatePlayUI(false);
+        }
       });
 
       function stepFrame(dir) {
@@ -848,7 +884,7 @@
           state.demoCurrentSec = Math.max(0, state.demoCurrentSec + dir * dt);
         } else if (mainVideo.src) {
           const maxT = Number.isFinite(mainVideo.duration) ? mainVideo.duration : 9999;
-          mainVideo.currentTime = Math.max(0, Math.min(maxT, mainVideo.currentTime + dir * dt));
+          seekVideoTo(Math.max(0, Math.min(maxT, mainVideo.currentTime + dir * dt)));
         }
       }
 
@@ -888,7 +924,7 @@
 
       $('videoScrubber').addEventListener('input', () => {
         if (state.isDemo) return;
-        mainVideo.currentTime = parseFloat($('videoScrubber').value) || 0;
+        seekVideoTo(parseFloat($('videoScrubber').value) || 0);
       });
 
       // Video Upload & Factory Demo
@@ -910,6 +946,7 @@
         $('emptyVideoOverlay').classList.add('hidden');
         setHeaderStatus(file.name, 'bg-emerald-500');
         resetZoom();
+        resizeOverlay();
         showToast('Video lokal siap dianalisis', 'success');
       });
 
@@ -928,7 +965,7 @@
 
         mainVideo.src = '';
         mainVideo.srcObject = stream;
-        mainVideo.play();
+        mainVideo.play().catch(() => {});
         $('emptyVideoOverlay').classList.add('hidden');
         state.isDemo = true;
         state.demoCurrentSec = 0;
@@ -1060,18 +1097,25 @@
       function playVirtualClip(startSec, endSec, label) {
         if (!mainVideo.src && !mainVideo.srcObject) { showToast('Upload video atau jalankan Demo terlebih dulu', 'warn'); return; }
         if (state.isDemo) { showToast('Putar Klip membutuhkan file video lokal (bukan mode Demo live)', 'warn'); return; }
-        const safeStart = Math.max(0, Number(startSec) || 0);
-        const safeEnd = Math.max(safeStart + 0.05, Number(endSec) || safeStart + 0.5);
+        const maxDur = Number.isFinite(mainVideo.duration) && mainVideo.duration > 0 ? mainVideo.duration : Infinity;
+        const safeStart = Math.max(0, Math.min(maxDur, Number(startSec) || 0));
+        const safeEnd = Math.max(safeStart + 0.05, Math.min(maxDur, Number(endSec) || safeStart + 0.5));
         state.activeClip = { startSec: safeStart, endSec: safeEnd, label: label || 'Klip' };
-        mainVideo.currentTime = safeStart;
         $('activeClipText').textContent = `Memutar Klip: ${fmtTime(safeStart)} – ${fmtTime(safeEnd)}`;
         $('activeClipBanner').classList.remove('hidden');
-        mainVideo.play();
-        updatePlayUI(true);
+        $('emptyVideoOverlay').classList.add('hidden');
+        mainVideo.pause();
+        seekVideoTo(safeStart, () => {
+          if (!state.activeClip) return;
+          resizeOverlay();
+          mainVideo.play().catch(() => {});
+          updatePlayUI(true);
+        });
         refreshIcons();
       }
 
       function stopVirtualClip(pauseVideo = true) {
+        state.clipSeekToken += 1;
         state.activeClip = null;
         $('activeClipBanner').classList.add('hidden');
         if (pauseVideo && !mainVideo.paused) { mainVideo.pause(); updatePlayUI(false); }
@@ -1276,8 +1320,11 @@
         $('decimalSecDisplay').textContent = t.toFixed(3);
         if (!state.isDemo && !mainVideo.paused && Number.isFinite(mainVideo.duration)) $('videoScrubber').value = t;
         if (state.activeClip && !mainVideo.paused && !state.isDemo && t >= state.activeClip.endSec) {
-          if (state.loopClip) mainVideo.currentTime = state.activeClip.startSec;
-          else { mainVideo.currentTime = state.activeClip.endSec; mainVideo.pause(); updatePlayUI(false); }
+          if (state.loopClip) {
+            seekVideoTo(state.activeClip.startSec, () => mainVideo.play().catch(() => {}));
+          } else {
+            seekVideoTo(state.activeClip.endSec, () => { mainVideo.pause(); updatePlayUI(false); });
+          }
         }
         if (state.isRecording && state.segStartSec !== null) $('segLiveReadout').textContent = `${Math.max(0, t - state.segStartSec).toFixed(3)} dtk`;
         sampleMotion(nowMs);
