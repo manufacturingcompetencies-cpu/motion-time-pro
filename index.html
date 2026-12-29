@@ -39,15 +39,12 @@
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       overscroll-behavior-y: none;
     }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .touch-canvas {
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
     }
-    /* Custom minimalist range sliders */
     input[type="range"].studio-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -56,9 +53,7 @@
       background: #e2e8f0;
       outline: none;
     }
-    .dark input[type="range"].studio-slider {
-      background: #334155;
-    }
+    .dark input[type="range"].studio-slider { background: #334155; }
     input[type="range"].studio-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -74,20 +69,15 @@
       border-color: #0f172a;
       background: #10b981;
     }
-    /* Hide scrollbars cleanly */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Safe bottom spacing for mobile home indicator */
     .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- ==========================================
-       TOP APP HEADER
-       ========================================== -->
+  <!-- TOP APP HEADER -->
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
-    <!-- Brand -->
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
         <i data-lucide="timer" class="w-5 h-5"></i>
@@ -104,7 +94,6 @@
       </div>
     </div>
 
-    <!-- Header Actions -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <button id="headerDemoBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition active:scale-95">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i>
@@ -128,23 +117,18 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
 
-  <!-- ==========================================
-       MAIN WORKSPACE (2-COL DESKTOP / APP STACK MOBILE)
-       ========================================== -->
+  <!-- MAIN WORKSPACE -->
   <main class="flex-1 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:gap-5 lg:p-5 pb-20 lg:pb-6">
 
     <!-- LEFT COLUMN: STICKY VIDEO STAGE -->
     <section class="lg:col-span-7 flex flex-col sticky top-[57px] lg:static z-30 bg-white dark:bg-slate-900 lg:rounded-3xl border-b lg:border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden self-start w-full">
 
-      <!-- Video Viewport -->
       <div id="viewportContainer" class="relative w-full aspect-video max-h-[38vh] sm:max-h-[44vh] lg:max-h-[58vh] bg-slate-950 overflow-hidden touch-canvas flex items-center justify-center">
-        <!-- Transformable Media Stage (Video + Overlay ROI Canvas) -->
         <div id="mediaStage" class="relative w-full h-full flex items-center justify-center origin-center">
           <video id="mainVideo" playsinline muted preload="metadata" class="w-full h-full object-contain pointer-events-none"></video>
           <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
         </div>
 
-        <!-- Offscreen canvas for lightweight pixel motion analysis -->
         <canvas id="motionSampleCanvas" class="hidden" width="96" height="54"></canvas>
 
         <!-- Empty State Overlay -->
@@ -189,7 +173,7 @@
         </div>
       </div>
 
-      <!-- High-Precision Timecode & Timeline Scrubber Strip -->
+      <!-- Timecode & Timeline Scrubber -->
       <div class="px-3.5 sm:px-5 py-3 bg-white dark:bg-slate-900 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-baseline gap-2 min-w-0">
@@ -209,7 +193,7 @@
 
         <input id="videoScrubber" type="range" min="0" max="100" step="0.001" value="0" class="w-full studio-slider cursor-pointer" />
 
-        <!-- Active Virtual Clip Banner (Non-Destructive Playback) -->
+        <!-- Active Virtual Clip Banner -->
         <div id="activeClipBanner" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-800 dark:text-indigo-200 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse shrink-0"></span>
@@ -228,7 +212,7 @@
         </div>
       </div>
 
-      <!-- Desktop Quick Legend Footer -->
+      <!-- Desktop Legend Footer -->
       <div class="hidden lg:flex items-center justify-between px-5 py-2.5 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
         <div class="flex items-center gap-3">
           <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Space</kbd> Putar/Jeda</span>
@@ -263,10 +247,8 @@
         </button>
       </div>
 
-      <!-- TAB 1: REKAM (Playback, Slow-Mo, Zoom & Stopwatch Lap) -->
+      <!-- TAB 1: REKAM -->
       <div id="tab-rekam" class="tab-panel p-4 space-y-4">
-
-        <!-- Transport Controls Card -->
         <div class="grid grid-cols-4 gap-2">
           <button id="stepBackBtn" type="button" class="min-h-[48px] rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 flex flex-col items-center justify-center transition">
             <span class="text-xs font-bold text-slate-800 dark:text-slate-100">-1F</span>
@@ -284,7 +266,6 @@
           </button>
         </div>
 
-        <!-- Slow-Mo Pills & Zoom Strip -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Kecepatan Putar</span>
@@ -305,7 +286,6 @@
           </div>
         </div>
 
-        <!-- Active Cycle & Process Stopwatch Card -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
@@ -319,13 +299,16 @@
             </button>
           </div>
 
-          <!-- Active Element Selector -->
+          <div>
+            <label for="sessionTitle" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Judul Sesi (untuk Google Sheets)</label>
+            <input id="sessionTitle" type="text" placeholder="Mis. LPP02 - Operator 1" class="w-full min-h-[40px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white outline-none focus:border-emerald-500" />
+          </div>
+
           <div>
             <label for="activeElementSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Elemen Proses Aktif</label>
             <select id="activeElementSelect" class="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white outline-none focus:border-emerald-500"></select>
           </div>
 
-          <!-- Live Segment Readout -->
           <div class="grid grid-cols-2 gap-2">
             <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Titik Mulai</div>
@@ -337,13 +320,11 @@
             </div>
           </div>
 
-          <!-- Big Thumb-Friendly Lap Button -->
           <button id="mainLapActionBtn" type="button" class="w-full min-h-[60px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition active:scale-[0.98]">
             <i id="lapBtnIcon" data-lucide="flag" class="w-5 h-5"></i>
             <span id="lapBtnLabel">MULAI PROSES (START)</span>
           </button>
 
-          <!-- Secondary Row: Stop Only & Undo -->
           <div class="grid grid-cols-2 gap-2">
             <button id="finishOnlyBtn" type="button" class="min-h-[42px] px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
               <i data-lucide="square" class="w-3.5 h-3.5 text-rose-500"></i>
@@ -357,9 +338,8 @@
         </div>
       </div>
 
-      <!-- TAB 2: OBJEK (ROI Lock & Live Motion Detection) -->
+      <!-- TAB 2: OBJEK -->
       <div id="tab-objek" class="tab-panel hidden p-4 space-y-4">
-        <!-- Big Status Card: BERGERAK vs DIAM -->
         <div id="motionStateCard" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Status Objek Terkunci</div>
@@ -371,7 +351,6 @@
           </div>
         </div>
 
-        <!-- 3 Live Metrics: Moving Seconds, Idle Seconds, % Activity -->
         <div class="grid grid-cols-3 gap-2.5">
           <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20">
             <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">Bergerak</div>
@@ -387,7 +366,6 @@
           </div>
         </div>
 
-        <!-- Activity Progress Bar -->
         <div class="space-y-1.5">
           <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
             <span>Proporsi Gerak</span>
@@ -398,7 +376,6 @@
           </div>
         </div>
 
-        <!-- ROI Controls -->
         <div class="space-y-2.5 pt-1">
           <button id="drawRoiMainBtn" type="button" class="w-full min-h-[48px] rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
             <i data-lucide="scan" class="w-4 h-4"></i>
@@ -421,7 +398,6 @@
           </button>
         </div>
 
-        <!-- Sensitivity Slider -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-slate-700 dark:text-slate-200">Sensitivitas Deteksi Gerak</span>
@@ -431,7 +407,6 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400">Geser ke kiri jika gerakan sangat halus, ke kanan jika kamera sedikit bergoyang.</p>
         </div>
 
-        <!-- Automated Motion & Idle Segment History Log -->
         <div class="space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -456,9 +431,8 @@
         </div>
       </div>
 
-      <!-- TAB 3: DATA (Recorded Logs & CSV Template Management) -->
+      <!-- TAB 3: DATA -->
       <div id="tab-data" class="tab-panel hidden p-4 space-y-4">
-        <!-- Template CSV Import / Export -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Template Elemen Kerja (.CSV)</h3>
@@ -476,7 +450,6 @@
           </div>
         </div>
 
-        <!-- Recorded Logs List -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Log Rekaman (<span id="logCountText">0</span>)</h3>
@@ -489,7 +462,6 @@
           </div>
         </div>
 
-        <!-- Add Custom Process Element -->
         <form id="addElementForm" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tambah Elemen Proses Baru</h3>
           <div class="flex gap-2">
@@ -504,9 +476,8 @@
         </form>
       </div>
 
-      <!-- TAB 4: ANALISIS (Study Time, VA/NVA/Delay Chart, Standard Time & Export) -->
+      <!-- TAB 4: ANALISIS -->
       <div id="tab-analisis" class="tab-panel hidden p-4 space-y-4">
-        <!-- Rating Factor & Allowance Inputs -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800">
             <label for="ratingInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Rating Factor (%)</label>
@@ -518,7 +489,6 @@
           </div>
         </div>
 
-        <!-- Hero Standard Time Card -->
         <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-card flex items-center justify-between">
           <div>
             <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">Total Waktu Baku (Standard Time)</div>
@@ -530,7 +500,6 @@
           </div>
         </div>
 
-        <!-- VA / NVA / Delay Visual Breakdown Bar -->
         <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
           <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Distribusi Waktu (VA vs NVA vs Delay)</div>
           <div class="w-full h-3.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
@@ -545,7 +514,6 @@
           </div>
         </div>
 
-        <!-- Per-Element Summary Table -->
         <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300">
@@ -564,18 +532,24 @@
           </table>
         </div>
 
-        <!-- Export Report CSV -->
-        <button id="exportReportBtn" type="button" class="w-full min-h-[48px] rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-card transition active:scale-[0.98]">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-          <span>Export Laporan Lengkap (.CSV)</span>
-        </button>
+        <!-- Google Sheets Sync + Export CSV -->
+        <div class="space-y-2">
+          <button id="btnKirimGSheet" type="button" class="w-full min-h-[48px] rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-card transition active:scale-[0.98]">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Kirim ke Google Sheets</span>
+          </button>
+          <p id="gsheetStatus" class="text-[11px] text-center text-slate-500 dark:text-slate-400 min-h-[16px]"></p>
+
+          <button id="exportReportBtn" type="button" class="w-full min-h-[48px] rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-card transition active:scale-[0.98]">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Export Laporan Lengkap (.CSV)</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ==========================================
-       MOBILE NATIVE BOTTOM NAVIGATION BAR
-       ========================================== -->
+  <!-- MOBILE NATIVE BOTTOM NAVIGATION BAR -->
   <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 shadow-nav pb-safe">
     <div class="grid grid-cols-4 h-16">
       <button type="button" data-tab="rekam" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold transition">
@@ -599,10 +573,10 @@
   </nav>
 
   <script>
-    /**
-     * MotionTime Pro — Client-Side Time & Motion Study Engine
-     */
     (function () {
+      const GSHEET_WEBAPP_URL =
+        "https://script.google.com/macros/s/AKfycbwjL1KzTa36iCicWKjFrzoeCUy1JvALLLRniu1BMaDOW9l5LbJixyaygaAbCrp2944/exec";
+
       const DEFAULT_ELEMENTS = [
         { name: 'Ambil Komponen', category: 'VA' },
         { name: 'Pasang & Rakit', category: 'VA' },
@@ -616,12 +590,11 @@
         cycle: 1,
         isRecording: false,
         segStartSec: null,
-        logs: [], // { id, cycle, name, category, startSec, endSec, durationSec }
+        logs: [],
 
         videoUrl: null,
         isDemo: false,
         demoInterval: null,
-        demoStartPerf: 0,
         demoCurrentSec: 0,
 
         zoom: 1,
@@ -634,28 +607,25 @@
         isDrawRoiMode: false,
         isDrawingRoi: false,
         roiStartNorm: null,
-        roiBox: null, // { x, y, w, h } 0..1
+        roiBox: null,
         spotlight: false,
 
-        sensitivity: 3.5, // % pixels changed
+        sensitivity: 3.5,
         prevPixels: null,
         lastCheckMs: 0,
         isMoving: false,
         movingSec: 0,
         idleSec: 0,
 
-        // Automated Motion & Idle Segment History
-        motionHistory: [], // { id, label, type: 'moving'|'idle', startSec, endSec, durationSec }
-        currentSegment: null, // { type, startSec }
+        motionHistory: [],
+        currentSegment: null,
         movingSegCount: 0,
         idleSegCount: 0,
 
-        // Virtual Non-Destructive Clip Playback
-        activeClip: null, // { startSec, endSec, label }
+        activeClip: null,
         loopClip: false
       };
 
-      // DOM Helpers
       const $ = id => document.getElementById(id);
       const mainVideo = $('mainVideo');
       const overlayCanvas = $('overlayCanvas');
@@ -665,15 +635,11 @@
       const viewport = $('viewportContainer');
       const mediaStage = $('mediaStage');
 
-      // Initialize Lucide icons
       function refreshIcons() {
-        if (window.lucide && window.lucide.createIcons) {
-          window.lucide.createIcons();
-        }
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
       }
       refreshIcons();
 
-      // Toast Notification
       function showToast(msg, tone = 'dark') {
         const box = $('toastContainer');
         const el = document.createElement('div');
@@ -689,7 +655,7 @@
         setTimeout(() => {
           el.classList.add('opacity-0', '-translate-y-2');
           setTimeout(() => el.remove(), 250);
-        }, 2300);
+        }, 2400);
       }
 
       function fmtTime(sec) {
@@ -708,12 +674,22 @@
         return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
+      function resizeOverlay() {
+        const rect = mediaStage.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          overlayCanvas.width = Math.round(rect.width);
+          overlayCanvas.height = Math.round(rect.height);
+          drawRoi();
+        }
+      }
+      window.addEventListener('resize', resizeOverlay);
+
       // Theme Toggle
       $('themeToggleBtn').addEventListener('click', () => {
         document.documentElement.classList.toggle('dark');
       });
 
-      // Tab Switching (Syncs Desktop & Mobile Nav)
+      // Tab Switching
       function switchTab(name) {
         document.querySelectorAll('.tab-panel').forEach(p => {
           p.classList.toggle('hidden', p.id !== `tab-${name}`);
@@ -736,13 +712,113 @@
         if (name === 'analisis') renderAnalytics();
         if (name === 'data') renderLogs();
       }
-
       document.querySelectorAll('.studio-tab-btn, .mobile-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       // ==========================================
-      // VIDEO UPLOAD & BUILT-IN FACTORY DEMO
+      // TRANSPORT, SLOW-MO, FRAME STEP & ZOOM
+      // ==========================================
+      function updatePlayUI(playing) {
+        $('playPauseLabel').textContent = playing ? 'Jeda Video' : 'Putar Video';
+        const icon = $('playPauseIcon');
+        if (icon) icon.setAttribute('data-lucide', playing ? 'pause' : 'play');
+        refreshIcons();
+      }
+
+      function applyTransform() {
+        mediaStage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        $('zoomValueLabel').textContent = `${state.zoom.toFixed(1)}x`;
+        $('zoomBadgeText').textContent = `${state.zoom.toFixed(1)}x`;
+        $('zoomHudPill').classList.toggle('hidden', state.zoom <= 1);
+      }
+
+      function resetZoom() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        $('zoomSlider').value = 1;
+        applyTransform();
+      }
+
+      $('zoomSlider').addEventListener('input', () => {
+        state.zoom = parseFloat($('zoomSlider').value) || 1;
+        if (state.zoom <= 1) { state.panX = 0; state.panY = 0; }
+        applyTransform();
+      });
+      $('zoomResetHudBtn').addEventListener('click', resetZoom);
+
+      $('playPauseBtn').addEventListener('click', () => {
+        if (!mainVideo.src && !mainVideo.srcObject) {
+          showToast('Upload video atau jalankan Demo terlebih dulu', 'warn');
+          return;
+        }
+        if (mainVideo.paused) {
+          mainVideo.play();
+          updatePlayUI(true);
+        } else {
+          mainVideo.pause();
+          updatePlayUI(false);
+        }
+      });
+
+      function stepFrame(dir) {
+        const fps = parseFloat($('fpsSelect').value) || 30;
+        const dt = 1 / fps;
+        if (!mainVideo.paused) {
+          mainVideo.pause();
+          updatePlayUI(false);
+        }
+        if (state.isDemo) {
+          state.demoCurrentSec = Math.max(0, state.demoCurrentSec + dir * dt);
+        } else if (mainVideo.src) {
+          const maxT = Number.isFinite(mainVideo.duration) ? mainVideo.duration : 9999;
+          mainVideo.currentTime = Math.max(0, Math.min(maxT, mainVideo.currentTime + dir * dt));
+        }
+      }
+
+      $('stepBackBtn').addEventListener('click', () => stepFrame(-1));
+      $('stepForwardBtn').addEventListener('click', () => stepFrame(1));
+
+      $('fpsSelect').addEventListener('change', () => {
+        const fps = parseFloat($('fpsSelect').value) || 30;
+        const ms = (1 / fps).toFixed(3);
+        $('stepBackMsHint').textContent = `-${ms}s`;
+        $('stepForwardMsHint').textContent = `+${ms}s`;
+      });
+
+      document.querySelectorAll('.speed-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spd = parseFloat(btn.dataset.speed) || 1;
+          mainVideo.playbackRate = spd;
+          document.querySelectorAll('.speed-pill').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'speed-pill py-1.5 rounded-xl text-xs font-mono font-bold bg-emerald-600 border border-emerald-600 text-white shadow-sm transition'
+              : 'speed-pill py-1.5 rounded-xl text-xs font-mono font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition';
+          });
+          showToast(`Kecepatan putar: ${spd}x (waktu tetap asli)`, 'dark');
+        });
+      });
+
+      mainVideo.addEventListener('loadedmetadata', () => {
+        if (!state.isDemo && Number.isFinite(mainVideo.duration)) {
+          $('videoScrubber').max = mainVideo.duration;
+          $('totalDurationDisplay').textContent = fmtTime(mainVideo.duration);
+        }
+        resizeOverlay();
+      });
+      mainVideo.addEventListener('play', () => updatePlayUI(true));
+      mainVideo.addEventListener('pause', () => updatePlayUI(false));
+
+      $('videoScrubber').addEventListener('input', () => {
+        if (state.isDemo) return;
+        const val = parseFloat($('videoScrubber').value) || 0;
+        mainVideo.currentTime = val;
+      });
+
+      // ==========================================
+      // VIDEO UPLOAD & FACTORY DEMO
       // ==========================================
       function setHeaderStatus(text, activeColor = 'bg-emerald-500') {
         $('videoStatusPill').textContent = text;
@@ -753,6 +829,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         stopDemo();
+        stopVirtualClip(false);
         if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
         state.videoUrl = URL.createObjectURL(file);
         mainVideo.srcObject = null;
@@ -774,6 +851,7 @@
 
       function startDemo() {
         stopDemo();
+        stopVirtualClip(false);
         const canvas = document.createElement('canvas');
         canvas.width = 854;
         canvas.height = 480;
@@ -786,10 +864,10 @@
         $('emptyVideoOverlay').classList.add('hidden');
         state.isDemo = true;
         state.demoCurrentSec = 0;
-        state.demoStartPerf = performance.now();
         setHeaderStatus('Demo Simulasi Lini Produksi', 'bg-indigo-500');
         $('totalDurationDisplay').textContent = 'LIVE';
         updatePlayUI(true);
+        resizeOverlay();
         showToast('Video Demo aktif! Coba tab Objek -> Kunci Kotak.', 'success');
 
         state.demoInterval = setInterval(() => {
@@ -798,18 +876,15 @@
           state.demoCurrentSec += (1 / 30) * rate;
           const t = state.demoCurrentSec % 10;
 
-          // Clean industrial canvas background
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          // Conveyor track
           ctx.fillStyle = '#1e293b';
           ctx.fillRect(60, 210, 734, 90);
           ctx.strokeStyle = '#334155';
           ctx.lineWidth = 2;
           ctx.strokeRect(60, 210, 734, 90);
 
-          // Workstation jig
           ctx.fillStyle = '#334155';
           ctx.fillRect(357, 175, 140, 160);
           ctx.strokeStyle = '#64748b';
@@ -818,7 +893,6 @@
           ctx.font = 'bold 12px Inter, sans-serif';
           ctx.fillText('STASIUN RAKIT', 380, 162);
 
-          // Cyclical robotic arm / workpiece movement
           let x = 130, y = 255, phase = 'DIAM: MENUNGGU', color = '#f59e0b';
           if (t >= 1.2 && t < 3.4) {
             x = 130 + ((t - 1.2) / 2.2) * 297;
@@ -834,6 +908,54 @@
             phase = 'DIAM: INSPEKSI / JEDA';
             color = '#f59e0b';
           } else if (t >= 7.8 && t < 9.5) {
+            x = 427 + ((t - 7.8) / 1.7) * 297;
+            phase = 'BERGERAK: KIRIM OUTPUT';
+            color = '#10b981';
+          }
+
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 15px Inter, sans-serif';
+          ctx.fillText(phase, 60, 52);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '12px JetBrains Mono, monospace';
+          ctx.fillText(`SIMULASI t=${fmtTime(state.demoCurrentSec)}`, 60, 76);
+        }, 1000 / 30);
+      }
+
+      $('headerDemoBtn').addEventListener('click', startDemo);
+      $('emptyDemoBtn').addEventListener('click', startDemo);
+
+      // ==========================================
+      // ROI LOCK, MOTION HISTORY & VIRTUAL CLIPS
+      // ==========================================
+      function activateDrawRoiMode() {
+        if (!$('emptyVideoOverlay').classList.contains('hidden')) {
+          showToast('Upload video atau jalankan Demo dulu', 'warn');
+          return;
+        }
+        state.isDrawRoiMode = true;
+        $('roiDrawHint').classList.remove('hidden');
+        showToast('Sentuh & seret kotak di atas objek pada video', 'warn');
+      }
+
+      $('quickLockRoiBtn').addEventListener('click', activateDrawRoiMode);
+      $('drawRoiMainBtn').addEventListener('click', activateDrawRoiMode);
+
+      $('spotlightToggleBtn').addEventListener('click', () => {
+        state.spotlight = !state.spotlight;
+        $('spotlightToggleBtn').classList.toggle('bg-slate-900', state.spotlight);
+        $('spotlightToggleBtn').classList.toggle('text-white', state.spotlight);
+        drawRoi();
+      });
+
       function resetMotionHistory() {
         state.motionHistory = [];
         state.currentSegment = null;
@@ -903,9 +1025,6 @@
         refreshIcons();
       }
 
-      // ==========================================
-      // VIRTUAL NON-DESTRUCTIVE VIDEO CLIP PLAYBACK
-      // ==========================================
       function playVirtualClip(startSec, endSec, label) {
         if (!mainVideo.src && !mainVideo.srcObject) {
           showToast('Upload video atau jalankan Demo terlebih dulu', 'warn');
@@ -937,8 +1056,7 @@
 
       $('loopClipToggleBtn').addEventListener('click', () => {
         state.loopClip = !state.loopClip;
-        const btn = $('loopClipToggleBtn');
-        btn.className = state.loopClip
+        $('loopClipToggleBtn').className = state.loopClip
           ? 'px-2 py-1 rounded-lg text-[10px] font-bold border border-emerald-500 bg-emerald-600 text-white transition flex items-center gap-1'
           : 'px-2 py-1 rounded-lg text-[10px] font-bold border border-indigo-200 dark:border-indigo-500/40 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 transition flex items-center gap-1';
         showToast(state.loopClip ? 'Loop Klip Aktif' : 'Loop Klip Nonaktif', 'dark');
@@ -949,19 +1067,14 @@
         showToast('Pemutaran klip dihentikan', 'dark');
       });
 
-      // Delegated listener for all "Putar Klip" buttons across lists
       document.addEventListener('click', e => {
         const btn = e.target.closest('.play-clip-btn');
         if (!btn) return;
-        const s = parseFloat(btn.dataset.clipStart);
-        const en = parseFloat(btn.dataset.clipEnd);
-        const lbl = btn.dataset.clipLabel || 'Klip';
-        playVirtualClip(s, en, lbl);
+        playVirtualClip(parseFloat(btn.dataset.clipStart), parseFloat(btn.dataset.clipEnd), btn.dataset.clipLabel || 'Klip');
       });
 
       $('resetMotionCountersBtn').addEventListener('click', () => {
-        state.movingSec = 0; state.idleSec = 0;
-        state.currentSegment = null;
+        state.movingSec = 0; state.idleSec = 0; state.currentSegment = null;
         updateMotionCards();
         showToast('Hitungan bergerak/diam direset', 'dark');
       });
@@ -1145,7 +1258,6 @@
               if (diff > 52) changed++;
             }
             const pctChanged = (changed / pxCount) * 100;
-            const prevMoving = state.isMoving;
             state.isMoving = pctChanged >= state.sensitivity;
 
             const currentVideoTime = getCurrentTime();
@@ -1178,7 +1290,6 @@
         if (!state.isDemo && !mainVideo.paused && Number.isFinite(mainVideo.duration)) {
           $('videoScrubber').value = t;
         }
-        // Virtual non-destructive clip boundary check
         if (state.activeClip && !mainVideo.paused && !state.isDemo) {
           if (t >= state.activeClip.endSec) {
             if (state.loopClip) {
@@ -1353,7 +1464,6 @@
         showToast(`Elemen "${name}" ditambahkan`, 'success');
       });
 
-      // CSV Template Download / Upload
       function downloadCsv(content, filename) {
         const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -1470,6 +1580,67 @@
       $('ratingInput').addEventListener('input', renderAnalytics);
       $('allowanceInput').addEventListener('input', renderAnalytics);
 
+      // ==========================================
+      // KIRIM KE GOOGLE SHEETS (APPS SCRIPT)
+      // ==========================================
+      $('btnKirimGSheet').addEventListener('click', async () => {
+        const statusEl = $('gsheetStatus');
+        const btn = $('btnKirimGSheet');
+
+        const rows = [
+          ...state.logs.map((l, i) => ({
+            tipe_log: 'MANUAL_PROSES',
+            urutan: i + 1,
+            nama_elemen: l.name,
+            kategori: l.category,
+            mulai_sec: Number(l.startSec.toFixed(3)),
+            selesai_sec: Number(l.endSec.toFixed(3)),
+            durasi_sec: Number(l.durationSec.toFixed(3))
+          })),
+          ...state.motionHistory.map((seg, i) => ({
+            tipe_log: seg.type === 'idle' ? 'AUTO_DIAM' : 'AUTO_GERAK',
+            urutan: i + 1,
+            nama_elemen: seg.label,
+            kategori: seg.type === 'idle' ? 'Diam' : 'Gerak',
+            mulai_sec: Number(seg.startSec.toFixed(3)),
+            selesai_sec: Number(seg.endSec.toFixed(3)),
+            durasi_sec: Number(seg.durationSec.toFixed(3))
+          }))
+        ];
+
+        if (rows.length === 0) {
+          statusEl.textContent = 'Belum ada data proses atau riwayat gerak untuk dikirim.';
+          statusEl.className = 'text-[11px] text-center text-amber-600 dark:text-amber-400 min-h-[16px]';
+          showToast('Belum ada data untuk dikirim', 'warn');
+          return;
+        }
+
+        const judulSesi = ($('sessionTitle').value || '').trim() || `MotionTime ${new Date().toLocaleDateString('id-ID')}`;
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+        statusEl.textContent = 'Mengirim ke Google Sheets...';
+        statusEl.className = 'text-[11px] text-center text-slate-500 dark:text-slate-400 min-h-[16px]';
+
+        try {
+          await fetch(GSHEET_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ judul_sesi: judulSesi, rows })
+          });
+          statusEl.textContent = `Terkirim (${rows.length} baris) ke tab DATA_MOTION.`;
+          statusEl.className = 'text-[11px] text-center text-emerald-600 dark:text-emerald-400 font-semibold min-h-[16px]';
+          showToast(`Berhasil kirim ${rows.length} baris ke GSheet`, 'success');
+        } catch (err) {
+          statusEl.textContent = `Gagal kirim: ${err.message}`;
+          statusEl.className = 'text-[11px] text-center text-rose-600 dark:text-rose-400 min-h-[16px]';
+          showToast('Gagal kirim ke Google Sheets', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+        }
+      });
+
       $('exportReportBtn').addEventListener('click', () => {
         if (state.logs.length === 0) { showToast('Belum ada data untuk diekspor', 'warn'); return; }
         const s = calcStats();
@@ -1490,7 +1661,7 @@
         showToast('Laporan CSV berhasil diunduh', 'success');
       });
 
-      // Desktop Keyboard Shortcuts
+      // Keyboard Shortcuts
       window.addEventListener('keydown', e => {
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
         if (e.code === 'Space') { e.preventDefault(); $('playPauseBtn').click(); }
